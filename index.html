@@ -87,7 +87,7 @@ function login() {
   document.getElementById('li').onclick = async () => {
     const { error } = await sb.auth.signInWithPassword({
       email: document.getElementById('e').value, password: document.getElementById('w').value });
-    if (error) document.getElementById('m').textContent = '이메일 또는 비밀번호가 맞지 않아요.';
+    if (error) document.getElementById('m').textContent = '로그인 실패: ' + error.message;
     else admin();
   };
 }
