@@ -98,7 +98,8 @@ async function admin() {
   window.reload = async () => {
     const { data, error } = await sb.from('waitlist').select('*')
       .in('status', ['waiting', 'called']).order('created_at');
-    if (error) return;
+    if (error) return show(`<h1>명단을 불러오지 못했어요</h1><p class="err">${esc(error.message)}</p>
+      <button class="link" onclick="sb.auth.signOut().then(admin)">로그아웃</button>`);
     const w = data.filter(r => r.status === 'waiting').length;
     show(`<h1>대기 ${w}팀</h1>` + (data.map(r => `
       <div class="card ${r.status}"><b>${r.ticket_no}번 ${esc(r.name)}</b>
